@@ -1,7 +1,7 @@
 # Assignment 2 - Recursion to solve a maze
 
 ## Author
-
+Aracely F
 
 
 ## Description

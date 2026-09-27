@@ -25,7 +25,27 @@ class MazeSolver:
         But, it can be done exactly as it is here without adding anything other
         than code in the body.
         """
-        pass
+        # Counters for the maze slots
+        i = 0
+        ii = 0
+
+        # Print maze
+        # Separates the lines of the maze
+        for line in maze:
+            # Separates the characters of each line
+            for char in maze[i]:
+                # Prints each character
+                print(maze[i][ii], end="")
+                # Increases counter for the second list of maze
+                ii += 1
+
+            # Starts a new line of the maze
+            print()
+            # Increases counter for the first list of maze
+            i += 1
+            # Resets the counter for the second list of maze
+            ii = 0
+        # pass
 
     def _maze_traversal(self):
         """Recursive Maze Traversal method
