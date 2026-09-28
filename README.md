@@ -69,5 +69,7 @@ From there, I highly encourage you to watch my video about the assignment as I t
 
 
 ## Known Problems, Issues, And/Or Errors in the Program
+-- Does not print final slot of the maze.
+-- Currently nothing done regarding the second maze.
 
 

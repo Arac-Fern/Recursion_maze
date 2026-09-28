@@ -1,3 +1,6 @@
+# Aracely
+# CIS 226
+# Sept. 28, 2026
 """Maze Solver Module"""
 
 
@@ -25,11 +28,108 @@ class MazeSolver:
         But, it can be done exactly as it is here without adding anything other
         than code in the body.
         """
+
+        # Print original maze
+        self._print_maze(maze)
+        # Begin traversing the maze
+        self._maze_traversal(maze, x_start, y_start)
+        # Inform the user the maze has been completed
+        print("finished")
+
+    def _maze_traversal(self, maze, current_x, current_y):
+        """Recursive Maze Traversal method
+
+        This should be the recursive method that gets called to solve the maze.
+        Feel free to have it return something if you would like. But, it can be
+        done without having it return anything. Also feel free to change the
+        signature to take in parameters that you might need.
+
+        This is only a very small starting point.
+        More than likely you will need to pass in at a minimum the current position
+        in X and Y maze coordinates. EX: _maze_traversal(current_x, current_y)
+        """
+
+        # Avoids index errors
+        try:
+            # Create return value
+            return_val = False
+
+            # Begins to check for a travel-able path
+            # Checks the slot to the right
+            if maze[current_y][current_x + 1] == ".":
+                # Prints current maze condition and changes return val
+                return_val = self._continue_path(maze, current_x, current_y, "x")
+                # Moves current position one slot to the right
+                current_x += 1
+
+            # Checks the slot to the left
+            if maze[current_y][current_x - 1] == ".":
+                # Prints current maze condition and changes return val
+                return_val = self._continue_path(maze, current_x, current_y, "x")
+                # Moves current position one slot to the left
+                current_x -= 1
+
+            # Checks the below slot
+            if maze[current_y + 1][current_x] == ".":
+                # Prints current maze condition and changes return val
+                return_val = self._continue_path(maze, current_x, current_y, "x")
+                # Moves current position one slot downwards
+                current_y += 1
+
+            # Checks the above slot
+            if maze[current_y - 1][current_x] == ".":
+                # Prints current maze condition and changes return val
+                return_val = self._continue_path(maze, current_x, current_y, "x")
+                # Moves current position one slot upwards
+                current_y -= 1
+
+            # Starts checking for already traveled paths if there are no new ones.
+            if return_val is False:
+                # Checks the slot to the right
+                if maze[current_y][current_x + 1] == "x":
+                    # Prints current maze condition and changes return val
+                    return_val = self._continue_path(maze, current_x, current_y, "o")
+                    # Moves current position one slot to the right
+                    current_x += 1
+
+                # Checks the slot to the left
+                if maze[current_y][current_x - 1] == "x":
+                    # Prints current maze condition and changes return val
+                    return_val = self._continue_path(maze, current_x, current_y, "o")
+                    # Moves current position one slot to the left
+                    current_x -= 1
+
+                # Checks the below slot
+                if maze[current_y + 1][current_x] == "x":
+                    # Prints current maze condition and changes return val
+                    return_val = self._continue_path(maze, current_x, current_y, "o")
+                    # Moves current position one slot downwards
+                    current_y += 1
+
+                # Checks the above slot
+                if maze[current_y - 1][current_x] == "x":
+                    # Prints current maze condition and changes return val
+                    return_val = self._continue_path(maze, current_x, current_y, "o")
+                    # Moves current position one slot upwards
+                    current_y -= 1
+
+            # Continue if the program is still finding a path
+            if return_val is True:
+                # Creates the recursive
+                self._maze_traversal(maze, current_x, current_y)
+
+        except IndexError:
+            pass
+
+    def _print_maze(self, maze):
+        """Prints the current state of the maze"""
         # Counters for the maze slots
         i = 0
         ii = 0
 
         # Print maze
+        # Print spacing line
+        print()
         # Separates the lines of the maze
         for line in maze:
             # Separates the characters of each line
@@ -45,18 +145,16 @@ class MazeSolver:
             i += 1
             # Resets the counter for the second list of maze
             ii = 0
-        # pass
 
-    def _maze_traversal(self):
-        """Recursive Maze Traversal method
+    def _continue_path(self, maze, current_x, current_y, slot_replacement):
+        """Marks a change in the maze and prints it. Marks return value as True."""
 
-        This should be the recursive method that gets called to solve the maze.
-        Feel free to have it return something if you would like. But, it can be
-        done without having it return anything. Also feel free to change the
-        signature to take in parameters that you might need.
+        # Switches the current slot to either "x" or "o".
+        maze[current_y][current_x] = slot_replacement
+        # Prints updated maze
+        self._print_maze(maze)
 
-        This is only a very small starting point.
-        More than likely you will need to pass in at a minimum the current position
-        in X and Y maze coordinates. EX: _maze_traversal(current_x, current_y)
-        """
-        pass
+        # Sets return val to True to continue finding a path
+        return_val = True
+
+        return return_val
