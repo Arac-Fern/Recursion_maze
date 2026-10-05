@@ -39,7 +39,7 @@ def main(*args):
     maze_solver.solve_maze(maze1, X_START, Y_START)
 
     # Solve the transposed maze
-    maze_solver.solve_maze(maze2, X_START, Y_START)
+    # maze_solver.solve_maze(maze2, X_START, Y_START)
 
 
 def transpose_maze(maze_to_transpose):
@@ -66,4 +66,13 @@ def transpose_maze(maze_to_transpose):
     original to the new transposed one. Failure to do so may lead you to only
     be able to solve the transposed one.
     """
-    return []
+
+    # Create a new maze
+    maze2 = []
+
+    # For loop that groups the i-th element from each row.
+    for i in range(len(maze_to_transpose[0])):
+        # The column of elements are added to maze2 as columns.
+        maze2.append([row[i] for row in maze_to_transpose])
+
+    return maze2

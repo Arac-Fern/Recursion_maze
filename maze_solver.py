@@ -1,7 +1,8 @@
+"""Maze Solver Module"""
+
 # Aracely
 # CIS 226
 # Sept. 28, 2026
-"""Maze Solver Module"""
 
 
 class MazeSolver:
@@ -29,12 +30,8 @@ class MazeSolver:
         than code in the body.
         """
 
-        # Print original maze
-        self._print_maze(maze)
         # Begin traversing the maze
         self._maze_traversal(maze, x_start, y_start)
-        # Inform the user the maze has been completed
-        print("finished")
 
     def _maze_traversal(self, maze, current_x, current_y):
         """Recursive Maze Traversal method
@@ -48,6 +45,14 @@ class MazeSolver:
         More than likely you will need to pass in at a minimum the current position
         in X and Y maze coordinates. EX: _maze_traversal(current_x, current_y)
         """
+
+        # Base case, the program has reached the edge of the maze.
+        if current_x == len(maze) - 1 or current_y == len(maze) - 1:
+            # Print solved maze
+            self._print_maze(maze)
+            # Inform the user the maze has been completed
+            print("finished")
+            pass
 
         # Avoids index errors
         try:
