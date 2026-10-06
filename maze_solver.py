@@ -48,6 +48,8 @@ class MazeSolver:
         More than likely you will need to pass in at a minimum the current position
         in X and Y maze coordinates. EX: _maze_traversal(current_x, current_y)
         """
+        # Value to check if solved
+        solve_val = False
 
         # Base case, the program has reached the edge of the maze.
         if current_x == len(maze) - 1 or current_y == len(maze) - 1:
@@ -57,6 +59,10 @@ class MazeSolver:
             self._print_maze(maze)
             # Inform the user the maze has been completed
             print("Finished")
+            # Set the maze as solved
+            solve_val = True
+            # Return if maze is solved
+            return solve_val
 
         else:
             # Prints maze
@@ -68,28 +74,41 @@ class MazeSolver:
             # Begins to check for a travel-able path
             # Checks the slot to the right
             if maze[current_y][current_x + 1] == ".":
-                # Moves current position one slot to the right
-                self._maze_traversal(maze, current_x + 1, current_y)
+                # Checks if the maze is solved and skips looking if so
+                if solve_val is False:
+                    # Moves current position one slot to the right
+                    solve_val = self._maze_traversal(maze, current_x + 1, current_y)
 
             # Checks the slot to the left
             if maze[current_y][current_x - 1] == ".":
-                # Moves current position one slot to the left
-                self._maze_traversal(maze, current_x - 1, current_y)
+                # Checks if the maze is solved and skips looking if so
+                if solve_val is False:
+                    # Moves current position one slot to the left
+                    solve_val = self._maze_traversal(maze, current_x - 1, current_y)
 
             # Checks the below slot
             if maze[current_y + 1][current_x] == ".":
-                # Moves current position one slot downwards
-                self._maze_traversal(maze, current_x, current_y + 1)
+                # Checks if the maze is solved and skips looking if so
+                if solve_val is False:
+                    # Moves current position one slot downwards
+                    solve_val = self._maze_traversal(maze, current_x, current_y + 1)
 
             # Checks the above slot
             if maze[current_y - 1][current_x] == ".":
-                # Moves current position one slot upwards
-                self._maze_traversal(maze, current_x, current_y - 1)
+                # Checks if the maze is solved and skips looking if so
+                if solve_val is False:
+                    # Moves current position one slot upwards
+                    solve_val = self._maze_traversal(maze, current_x, current_y - 1)
 
-            # Marks a dead end path
-            maze[current_y][current_x] = "o"
-            # Prints maze change
-            self._print_maze(maze)
+            # Checks if the maze is solved to avoid marking the path back to start
+            if solve_val is False:
+                # Marks a dead end path
+                maze[current_y][current_x] = "o"
+                # Prints maze change
+                self._print_maze(maze)
+
+            # Return that the maze is solved
+            return solve_val
 
     def _print_maze(self, maze):
         """Prints the current state of the maze"""
@@ -102,10 +121,10 @@ class MazeSolver:
             for char in line:
                 # Prints each character
                 if char == "x":
-                    # Changes colors for x
+                    # Changes colors for x to green
                     colors.print_x()
                 elif char == "o":
-                    # Changes colors for o
+                    # Changes colors for o to red
                     colors.print_o()
                 else:
                     print(char, end="")

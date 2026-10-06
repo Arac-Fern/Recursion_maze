@@ -69,6 +69,6 @@ From there, I highly encourage you to watch my video about the assignment as I t
 
 
 ## Known Problems, Issues, And/Or Errors in the Program
--- Will continue traversal even after the maze is solved
+
 
 
