@@ -69,7 +69,6 @@ From there, I highly encourage you to watch my video about the assignment as I t
 
 
 ## Known Problems, Issues, And/Or Errors in the Program
--- Does not print final slot of the maze.
---Will not solve the second maze.
+-- Will continue traversal even after the maze is solved
 
 
