@@ -4,6 +4,9 @@
 # CIS 226
 # Sept. 28, 2026
 
+# First party imports
+import colors
+
 
 class MazeSolver:
     """This class is used for solving a 2d list maze.
@@ -59,45 +62,34 @@ class MazeSolver:
             # Prints maze
             self._print_maze(maze)
 
+            # Marks current location if not traveled
+            maze[current_y][current_x] = "x"
+
             # Begins to check for a travel-able path
             # Checks the slot to the right
             if maze[current_y][current_x + 1] == ".":
-                # Marks current location
-                maze[current_y][current_x] = "x"
                 # Moves current position one slot to the right
                 self._maze_traversal(maze, current_x + 1, current_y)
-                # On the return, marks current location as traveled
-                maze[current_y][current_x] = "o"
 
             # Checks the slot to the left
             if maze[current_y][current_x - 1] == ".":
-                # Marks current location
-                maze[current_y][current_x] = "x"
                 # Moves current position one slot to the left
                 self._maze_traversal(maze, current_x - 1, current_y)
-                # On the return, marks current location as traveled
-                maze[current_y][current_x] = "o"
 
             # Checks the below slot
             if maze[current_y + 1][current_x] == ".":
-                # Marks current location
-                maze[current_y][current_x] = "x"
                 # Moves current position one slot downwards
                 self._maze_traversal(maze, current_x, current_y + 1)
-                # On the return, marks current location as traveled
-                maze[current_y][current_x] = "o"
 
             # Checks the above slot
             if maze[current_y - 1][current_x] == ".":
-                # Marks current location
-                maze[current_y][current_x] = "x"
                 # Moves current position one slot upwards
                 self._maze_traversal(maze, current_x, current_y - 1)
-                # On the return, marks current location as traveled
-                maze[current_y][current_x] = "o"
 
-            # Marks a dead end
+            # Marks a dead end path
             maze[current_y][current_x] = "o"
+            # Prints maze change
+            self._print_maze(maze)
 
     def _print_maze(self, maze):
         """Prints the current state of the maze"""
@@ -109,7 +101,14 @@ class MazeSolver:
             # Separates the characters of each line
             for char in line:
                 # Prints each character
-                print(char, end="")
+                if char == "x":
+                    # Changes colors for x
+                    colors.print_x()
+                elif char == "o":
+                    # Changes colors for o
+                    colors.print_o()
+                else:
+                    print(char, end="")
 
             # Starts a new line of the maze
             print()
