@@ -1,7 +1,6 @@
 """Maze Solver Module"""
 
 # Aracely
-# CIS 226
 # Sept. 28, 2026
 
 # First party imports

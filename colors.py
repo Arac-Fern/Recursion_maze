@@ -1,7 +1,6 @@
 """Console Color Helpers"""
 
 # Aracely F
-# CIS 226
 # Oct. 6, 2026
 
 # Standard library imports

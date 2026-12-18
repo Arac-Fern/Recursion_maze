@@ -1,5 +1,8 @@
 """Program code"""
 
+# Aracely
+# Sept. 28, 2026
+
 # First party imports
 from maze_solver import MazeSolver
 
